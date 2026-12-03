@@ -1,0 +1,114 @@
+/* FLOATING ADVERTISEMENT */
+
+.floating-advert {
+    position: fixed;
+    right: 20px;
+    bottom: 90px;
+    width: 290px;
+    max-width: calc(100vw - 30px);
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+    z-index: 9998;
+    animation: floatingAdvertIn 0.5s ease;
+}
+
+.floating-advert[hidden] {
+    display: none;
+}
+
+@keyframes floatingAdvertIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.floating-advert-label {
+    background: #171717;
+    color: #d4af37;
+    padding: 10px 35px 10px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.close-floating-advert {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    width: 27px;
+    height: 27px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #111111;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.close-floating-advert:hover {
+    background: #e8e8e8;
+}
+
+.floating-advert img {
+    display: block;
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+}
+
+.floating-advert-info {
+    padding: 13px;
+}
+
+.floating-advert-info h3 {
+    margin: 0 0 7px;
+    color: #171717;
+    font-size: 17px;
+}
+
+.floating-advert-info p {
+    margin: 0 0 9px;
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.floating-advert-info strong {
+    display: block;
+    color: #333333;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.floating-advert-info a {
+    display: inline-block;
+    padding: 9px 15px;
+    background: #d4af37;
+    color: #111111;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+@media (max-width: 480px) {
+    .floating-advert {
+        right: 12px;
+        bottom: 85px;
+        width: 255px;
+    }
+
+    .floating-advert img {
+        height: 125px;
+    }
+}

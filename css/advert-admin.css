@@ -1,0 +1,122 @@
+
+.advert-admin-panel {
+    margin-top: 30px;
+}
+
+.advert-admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.advert-admin-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.advert-filter {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.advert-filter.active {
+    background: #171717;
+    color: #d4af37;
+}
+
+.advert-admin-list {
+    display: grid;
+    gap: 18px;
+}
+
+.advert-admin-card {
+    padding: 18px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.advert-admin-card h3 {
+    margin: 0 0 10px;
+}
+
+.advert-admin-card p {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.advert-admin-card img {
+    width: 100%;
+    max-width: 260px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.advert-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.advert-admin-actions button {
+    padding: 10px 13px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.advert-admin-actions input[type="date"] {
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.advert-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #eee;
+    font-size: 12px;
+    margin: 3px;
+}
+
+@media (max-width: 800px) {
+    .advert-admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .advert-admin-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .advert-admin-filters {
+        flex-direction: column;
+    }
+
+    .advert-filter {
+        width: 100%;
+    }
+}
+.delete-advert-btn {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.delete-advert-btn:hover {
+    background: #991b1b;
+}

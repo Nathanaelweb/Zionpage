@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advertise With Us | SONGS OF ZION PRINTING PRESS</title>
+    <meta name="description" content="Promote your business, products and services with Songs of Zion Printing Press.">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/advert.css">
+    <link rel="stylesheet" href="css/home-advert.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            <span>SONGS OF ZION</span>
+            <small>PRINTING PRESS</small>
+            <small1>11 Oba Crescent, Off Oshimi <br> Road, Behind Water Board, <br> Boji-Boji, Ika North East, <br>Delta State. Nigeria.</small1>
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="navigation" id="navigation">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="index.html#services">Services</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="book.html">Books</a>
+            <a href="advert.html">Advertisement</a>
+        </nav>
+
+        <a href="#submit-advert" class="header-button">
+           Advertise With Us
+        </a>
+    </header>
+
+
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="advert-hero">
+        <div class="advert-container advert-hero-content">
+
+            <div class="hero-text">
+                <span class="advert-label">BUSINESS PROMOTION PLATFORM</span>
+
+                <h1>
+                    Let More People
+                    <span>Discover Your Business.</span>
+                </h1>
+
+                <p>
+                    Promote your company, products and services to a wider audience.
+                    Give your business the visibility it deserves with
+                    SONGS OF ZION PRINTING PRESS.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#submit-advert" class="advert-primary-button">
+                        Advertise Your Business
+                    </a>
+
+                    <a href="#business-adverts" class="advert-secondary-button">
+                        Explore Businesses
+                    </a>
+                </div>
+
+                <div class="hero-benefits">
+                    <span>✓ Business visibility</span>
+                    <span>✓ Affordable packages</span>
+                    <span>✓ Easy submission</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-visual-card">
+                    <div class="visual-icon">📢</div>
+                    <span>YOUR BUSINESS</span>
+                    <h2>DESERVES TO BE SEEN</h2>
+                    <p>Promote. Connect. Grow.</p>
+                    <div class="visual-decoration"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- AUTOMATIC ADVERTISING SLIDER -->
+    <section class="featured-advert-section">
+        <div class="advert-container">
+
+            <div class="section-heading">
+                <span class="advert-label">FEATURED PROMOTIONS</span>
+                <h2>Featured Advertisements</h2>
+                <p>Discover businesses and services currently being promoted.</p>
+            </div>
+
+            <div class="advert-slider" id="advertSlider">
+
+                <div class="slider-loading" id="sliderLoading">
+                    Loading featured advertisements...
+                </div>
+
+                <div class="slider-content" id="sliderContent" hidden>
+                    <div class="slider-image-wrap">
+                        <img id="sliderImage" src="" alt="Featured business advertisement">
+                    </div>
+
+                    <div class="slider-details">
+                        <span class="featured-tag">FEATURED BUSINESS</span>
+                        <h3 id="sliderTitle"></h3>
+                        <p id="sliderDescription"></p>
+                        <span class="slider-company" id="sliderCompany"></span>
+                        <a href="#" id="sliderLink" class="advert-primary-button" target="_blank" rel="noopener">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+
+                <div class="slider-empty" id="sliderEmpty" hidden>
+                    <div class="empty-icon">📢</div>
+                    <h3>Your Business Could Be Featured Here</h3>
+                    <p>Submit your advertisement and get your business in front of more people.</p>
+                    <a href="#submit-advert" class="advert-primary-button">Advertise Now</a>
+                </div>
+
+                <div class="slider-controls" id="sliderControls" hidden>
+                    <button type="button" id="previousSlide" aria-label="Previous advertisement">‹</button>
+                    <div class="slider-dots" id="sliderDots"></div>
+                    <button type="button" id="nextSlide" aria-label="Next advertisement">›</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- BUSINESS CATEGORIES -->
+    <section class="advert-categories-section">
+        <div class="advert-container">
+
+            <div class="section-heading">
+                <span class="advert-label">BUSINESS CATEGORIES</span>
+                <h2>Promote Every Kind of Business</h2>
+                <p>We welcome businesses, organisations and service providers.</p>
+            </div>
+
+            <div class="category-grid">
+                <div class="category-card"><span>👗</span><h3>Fashion</h3></div>
+                <div class="category-card"><span>🍔</span><h3>Food & Restaurant</h3></div>
+                <div class="category-card"><span>🏨</span><h3>Hotels & Events</h3></div>
+                <div class="category-card"><span>🎓</span><h3>Education</h3></div>
+                <div class="category-card"><span>🏠</span><h3>Real Estate</h3></div>
+                <div class="category-card"><span>💄</span><h3>Beauty</h3></div>
+                <div class="category-card"><span>📱</span><h3>Electronics</h3></div>
+                <div class="category-card"><span>📦</span><h3>Other Businesses</h3></div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- APPROVED BUSINESS ADVERTISEMENTS -->
+    <section class="business-adverts-section" id="business-adverts">
+        <div class="advert-container">
+
+            <div class="section-heading">
+                <span class="advert-label">BUSINESS DIRECTORY</span>
+                <h2>Discover Businesses</h2>
+                <p>Explore products and services from businesses advertising with us.</p>
+            </div>
+
+            <div class="advert-search-area">
+                <input
+                    type="search"
+                    id="advertSearch"
+                    placeholder="Search businesses or services..."
+                    aria-label="Search advertisements"
+                >
+
+                <select id="advertCategory" aria-label="Filter by category">
+                    <option value="all">All Categories</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Food & Restaurant">Food & Restaurant</option>
+                    <option value="Hotels & Events">Hotels & Events</option>
+                    <option value="Education">Education</option>
+                    <option value="Real Estate">Real Estate</option>
+                    <option value="Beauty">Beauty</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="business-advert-grid" id="businessAdvertGrid">
+                <p class="advert-loading">Loading business advertisements...</p>
+            </div>
+
+            <p class="advert-results-message" id="advertResultsMessage"></p>
+
+        </div>
+    </section>
+
+
+    <!-- ADVERTISING PACKAGES -->
+    <section class="advert-packages-section">
+        <div class="advert-container">
+
+            <div class="section-heading">
+                <span class="advert-label">ADVERTISING PLANS</span>
+                <h2>Choose Your Advertising Package</h2>
+                <p>Select a package that suits your business promotion needs.</p>
+            </div>
+
+            <div class="package-grid">
+
+                <article class="package-card">
+                    <h3>Basic</h3>
+                    <div class="package-price">₦3,000</div>
+                    <p class="package-duration">7 days</p>
+                    <ul>
+                        <li>Business advert listing</li>
+                        <li>Business description</li>
+                        <li>Contact link</li>
+                    </ul>
+                    <a href="#submit-advert" data-package="Basic" class="package-button">Choose Basic</a>
+                </article>
+
+                <article class="package-card">
+                    <span class="package-ribbon">POPULAR</span>
+                    <h3>Standard</h3>
+                    <div class="package-price">₦5,000</div>
+                    <p class="package-duration">14 days</p>
+                    <ul>
+                        <li>Business advert listing</li>
+                        <li>Business description</li>
+                        <li>Contact link</li>
+                        <li>Featured slider consideration</li>
+                    </ul>
+                    <a href="#submit-advert" data-package="Standard" class="package-button">Choose Standard</a>
+                </article>
+
+                <article class="package-card package-premium">
+                    <h3>Premium</h3>
+                    <div class="package-price">₦10,000</div>
+                    <p class="package-duration">30 days</p>
+                    <ul>
+                        <li>Business advert listing</li>
+                        <li>Business description</li>
+                        <li>Contact link</li>
+                        <li>Featured slider consideration</li>
+                    </ul>
+                    <a href="#submit-advert" data-package="Premium" class="package-button">Choose Premium</a>
+                </article>
+
+                <article class="package-card">
+                    <h3>Featured</h3>
+                    <div class="package-price">₦15,000</div>
+                    <p class="package-duration">30 days</p>
+                    <ul>
+                        <li>Business advert listing</li>
+                        <li>Priority featured placement</li>
+                        <li>Contact link</li>
+                        <li>Featured slider consideration</li>
+                    </ul>
+                    <a href="#submit-advert" data-package="Featured" class="package-button">Choose Featured</a>
+                </article>
+
+            </div>
+
+            <p class="package-note">
+                Prices are proposed introductory rates and can be changed by the website administrator.
+                Featured placement is subject to approval and available space.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- SUBMIT ADVERTISEMENT -->
+    <section class="submit-advert-section" id="submit-advert">
+        <div class="advert-container submit-advert-layout">
+
+            <div class="submit-advert-intro">
+                <span class="advert-label">START PROMOTING TODAY</span>
+                <h2>Advertise Your Business With Us</h2>
+
+                <p>
+                    Complete the form with your business information.
+                    You can submit online or contact us directly through WhatsApp.
+                </p>
+
+                <div class="submission-steps">
+                    <div><span>01</span><p>Submit your business information.</p></div>
+                    <div><span>02</span><p>Contact the administrator for bank details.</p></div>
+                    <div><span>03</span><p>Transfer payment and send your proof of payment.</p></div>
+                    <div><span>04</span><p>Your advert is reviewed and published after approval.</p></div>
+                </div>
+
+                <div class="payment-information">
+                    <h3>Payment Information</h3>
+                    <p>
+                        We currently accept manual bank transfers. Please contact us
+                        through WhatsApp to receive the correct payment details.
+                        Your advert will not be published until payment and advert
+                        approval have been confirmed.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="advert-form-card">
+                <h3>Advertisement Submission Form</h3>
+                <p class="form-subtitle">Fields marked * are required.</p>
+
+                <form id="advertSubmissionForm">
+
+                    <label for="businessName">Business / Company Name *</label>
+                    <input type="text" id="businessName" required maxlength="100" placeholder="Enter business name">
+
+                    <label for="ownerName">Contact Person *</label>
+                    <input type="text" id="ownerName" required maxlength="80" placeholder="Your full name">
+
+                    <label for="businessEmail">Email Address</label>
+                    <input type="email" id="businessEmail" maxlength="120" placeholder="example@email.com">
+
+                    <label for="businessPhone">Phone Number *</label>
+                    <input type="tel" id="businessPhone" required maxlength="25" placeholder="Enter phone number">
+
+                    <label for="businessWhatsApp">WhatsApp Number *</label>
+                    <input type="tel" id="businessWhatsApp" required maxlength="25" placeholder="Include country code if possible">
+
+                    <label for="businessCategory">Business Category *</label>
+                    <select id="businessCategory" required>
+                        <option value="">Select a category</option>
+                        <option>Fashion</option>
+                        <option>Food & Restaurant</option>
+                        <option>Hotels & Events</option>
+                        <option>Education</option>
+                        <option>Real Estate</option>
+                        <option>Beauty</option>
+                        <option>Electronics</option>
+                        <option>Other</option>
+                    </select>
+
+                    <label for="advertTitle">Advertisement Title *</label>
+                    <input type="text" id="advertTitle" required maxlength="100" placeholder="What are you promoting?">
+
+                    <label for="advertDescription">Business / Advertisement Description *</label>
+                    <textarea id="advertDescription" required maxlength="700" rows="5" placeholder="Describe your business, products or services..."></textarea>
+
+                    <label for="advertImage">Advertisement Image URL or Website Image Path</label>
+                    <input type="text" id="advertImage" maxlength="500" placeholder="images/my-business-advert.jpg">
+
+                    <small class="field-help">
+                        Use an image URL or a path to an image already uploaded to your website.
+                        Example: images/my-advert.jpg
+                    </small>
+
+                    <label for="businessLink">Website or Social Media Link</label>
+                    <input type="url" id="businessLink" maxlength="500" placeholder="https://example.com">
+
+                    <label for="advertPackage">Choose Advertising Package *</label>
+                    <select id="advertPackage" required>
+                        <option value="">Select a package</option>
+                        <option value="Basic">Basic - ₦3,000 / 7 days</option>
+                        <option value="Standard">Standard - ₦5,000 / 14 days</option>
+                        <option value="Premium">Premium - ₦10,000 / 30 days</option>
+                        <option value="Featured">Featured - ₦15,000 / 30 days</option>
+                    </select>
+
+                    <div class="form-notice">
+                        <strong>Payment:</strong>
+                        Manual bank transfer. Contact the administrator on WhatsApp
+                        for payment details. Your submission is not automatically approved.
+                    </div>
+
+                    <label class="terms-check">
+                        <input type="checkbox" id="advertAgreement" required>
+                        <span>I confirm that the information provided is accurate and I have permission to advertise this business.</span>
+                    </label>
+
+                    <button type="submit" class="advert-submit-button" id="submitAdvertButton">
+                        Submit Advertisement
+                    </button>
+
+                    <p class="form-message" id="advertFormMessage" role="status"></p>
+
+                </form>
+
+                <div class="whatsapp-submit">
+                    <span>Prefer WhatsApp?</span>
+                    <a href="#" id="whatsappAdvertButton" target="_blank" rel="noopener">
+                        Submit Through WhatsApp
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="advert-final-cta">
+        <div class="advert-container">
+            <h2>Give Your Business More Visibility</h2>
+            <p>Join businesses using our platform to promote their products and services.</p>
+            <a href="#submit-advert" class="advert-primary-button">Start Advertising</a>
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="advert-footer">
+    <div class="advert-container footer-inner">
+        <div>
+            <h3>SONGS OF ZION PRINTING PRESS</h3>
+            <p>Printing • Publishing • Graphic Design • Business Promotion</p>
+        </div>
+
+        <div>
+            <h4>Branch Office</h4>
+            <p>Shops A5, A13, A15, A16, Classic Shopping Plaza No. 173, Old Lagos Asaba Road, Boji-Boji Owa Delta State. Nigeria</p>
+        </div>
+         <div>
+            <h4>Quick Links</h4>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="book.html">Books</a>
+            <a href="advert.html">Advertisement</a>
+        </div>
+
+        <p>&copy; <span id="currentYear"></span> SONGS OF ZION PRINTING PRESS. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+<script type="module" src="js/advert.js"></script>
+<!-- FLOATING BUSINESS ADVERTISEMENT -->
+<div id="floatingAdvert" class="floating-advert" hidden>
+
+    <button
+        type="button"
+        id="closeFloatingAdvert"
+        class="close-floating-advert"
+        aria-label="Close advertisement">
+        &times;
+    </button>
+
+    <div class="floating-advert-label">
+        FEATURED ADVERTISEMENT
+    </div>
+
+    <a id="floatingAdvertLink" href="advert.html" target="_blank" rel="noopener">
+        <img
+            id="floatingAdvertImage"
+            src="images/default-book.png"
+            alt="Featured business advertisement">
+    </a>
+
+    <div class="floating-advert-info">
+        <h3 id="floatingAdvertTitle"></h3>
+        <p id="floatingAdvertDescription"></p>
+        <strong id="floatingAdvertCompany"></strong>
+
+        <a
+            id="floatingAdvertMore"
+            href="advert.html"
+            target="_blank"
+            rel="noopener">
+            Learn More →
+        </a>
+    </div>
+
+</div>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/home-advert.js"></script>
+</body>
+</html>

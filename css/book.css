@@ -1,0 +1,656 @@
+
+/* =====================================
+   BOOK PAGE - PURPLE THEME
+===================================== */
+
+:root {
+    --book-purple: #8000ff;
+    --book-dark-purple: #5e00bd;
+    --book-light-purple: #f3e8ff;
+    --book-text: #292929;
+    --book-muted: #666666;
+    --book-border: #eeeeee;
+}
+
+/* HERO SECTION */
+.books-hero {
+    padding: 85px 7%;
+    background:
+        radial-gradient(
+            circle at 20% 50%,
+            rgba(168, 85, 247, 0.30),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 40%,
+            rgba(128, 0, 255, 0.22),
+            transparent 40%
+        ),
+        linear-gradient(135deg, #ffffff, #f3e8ff, #ffffff);
+
+    background-size: 200% 200%;
+    color: #222222;
+    text-align: center;
+    border-bottom: 4px solid var(--book-purple);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    animation:
+        heroFadeIn 1s ease both,
+        movingPurpleBackground 10s ease-in-out infinite;
+}
+
+/* Animated glowing light */
+.books-hero::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    top: -120px;
+    left: 10%;
+
+    background: rgba(153, 50, 255, 0.45);
+    filter: blur(100px);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+
+    animation: purpleLightMove 7s ease-in-out infinite alternate;
+}
+
+/* Second moving glow */
+.books-hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: 5%;
+    bottom: -150px;
+
+    background: rgba(186, 85, 255, 0.4);
+    filter: blur(100px);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+
+    animation: purpleLightMoveTwo 9s ease-in-out infinite alternate;
+}
+
+/* Keep text above the glow */
+.books-hero .eyebrow,
+.books-hero h1,
+.books-hero p {
+    position: relative;
+    z-index: 1;
+}
+
+.books-hero .eyebrow {
+    color: var(--book-purple);
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    animation: slideDown .8s ease both;
+}
+
+.books-hero h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    margin-bottom: 15px;
+    font-weight: 800;
+    animation: slideUp .9s ease both;
+}
+
+.books-hero h1 span {
+    color: var(--book-purple);
+}
+
+.books-hero p:last-child {
+    max-width: 650px;
+    margin: auto;
+    color: #555555;
+    line-height: 1.8;
+    animation: slideUp 1.1s ease both;
+}
+
+/* Background movement */
+@keyframes movingPurpleBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* First glowing light movement */
+@keyframes purpleLightMove {
+    0% {
+        transform: translate(0, 0) scale(0.9);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translate(180px, 70px) scale(1.3);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translate(300px, 20px) scale(1);
+        opacity: 0.4;
+    }
+}
+
+/* Second glowing light movement */
+@keyframes purpleLightMoveTwo {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translate(-180px, -80px) scale(1.3);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translate(-300px, -20px) scale(0.9);
+        opacity: 0.35;
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .books-hero {
+        padding: 65px 5%;
+    }
+
+    .books-hero::before {
+        width: 220px;
+        height: 220px;
+    }
+
+    .books-hero::after {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    .books-hero,
+    .books-hero::before,
+    .books-hero::after,
+    .books-hero .eyebrow,
+    .books-hero h1,
+    .books-hero p {
+        animation: none;
+    }
+}
+/* BOOKS SECTION */
+.books-section {
+    padding: 70px 7%;
+    background: #ffffff;
+}
+
+.book-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.book-tools input,
+.book-tools select {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font: inherit;
+    outline: none;
+    transition: .3s ease;
+}
+
+.book-tools input:focus,
+.book-tools select:focus {
+    border-color: var(--book-purple);
+    box-shadow: 0 0 0 4px #8000ff18;
+}
+/* BOOK GRID */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+/* Normal mobile screens */
+@media (max-width: 768px) {
+    .books-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 350px) {
+    .books-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+    }
+}
+
+/* BOOK CARD */
+.book-card {
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid var(--book-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0000000d;
+    transition: transform .4s ease, box-shadow .4s ease;
+    animation: cardFadeIn .7s ease both;
+}
+
+.book-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px #8000ff20;
+    border-color: #d9b8ff;
+}
+
+
+
+
+.book-card-content {
+    padding: 22px;
+}
+
+.book-category {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--book-light-purple);
+    color: var(--book-purple);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.book-card-content h3 {
+    font-size: 20px;
+    margin-bottom: 7px;
+    color: #222222;
+}
+
+.book-author {
+    color: var(--book-purple);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.book-description {
+    color: var(--book-muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+    line-height: 1.7;
+}
+
+.read-book-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: var(--book-purple);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.read-book-btn:hover {
+    background: var(--book-dark-purple);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px #8000ff35;
+}
+
+.empty-books {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+    background: #faf7ff;
+    border-radius: 8px;
+    color: var(--book-muted);
+}
+
+/* =====================================
+   BOOK READER
+===================================== */
+
+.reader-section {
+    display: none;
+    padding: 55px 7%;
+    background: #faf7ff;
+}
+
+.reader-section.active {
+    display: block;
+    animation: fadeIn .5s ease both;
+}
+
+.back-books-btn {
+    display: inline-block;
+    margin-bottom: 25px;
+    padding: 11px 18px;
+    border: 1px solid var(--book-purple);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--book-purple);
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.back-books-btn:hover {
+    background: var(--book-purple);
+    color: #ffffff;
+    transform: translateX(-4px);
+}
+
+.reader-card {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #0000000d;
+    animation: slideUp .7s ease both;
+}
+
+
+
+.reader-title {
+    text-align: center;
+    font-size: clamp(27px, 4vw, 40px);
+    margin-bottom: 8px;
+}
+
+.reader-author {
+    text-align: center;
+    color: var(--book-purple);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.reader-description {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    text-align: center;
+    color: var(--book-muted);
+    line-height: 1.8;
+}
+
+.reader-divider {
+    border: 0;
+    border-top: 1px solid var(--book-border);
+    margin: 25px 0;
+}
+
+.book-story {
+    color: var(--book-text);
+    font-size: 17px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   LIKE, COMMENT AND SHARE
+===================================== */
+
+.book-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+    padding: 20px 0;
+    border-top: 1px solid var(--book-border);
+    border-bottom: 1px solid var(--book-border);
+}
+
+.action-btn {
+    padding: 11px 17px;
+    border: 1px solid #dddddd;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #222222;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.action-btn:hover,
+.action-btn.liked {
+    background: var(--book-purple);
+    border-color: var(--book-purple);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.comment-section {
+    margin-top: 35px;
+}
+
+.comment-section h2 {
+    margin-bottom: 20px;
+    color: var(--book-purple);
+}
+
+.comment-form input,
+.comment-form textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 13px;
+    border: 1px solid #dddddd;
+    border-radius: 7px;
+    font: inherit;
+    outline: none;
+    transition: .3s ease;
+}
+
+.comment-form input:focus,
+.comment-form textarea:focus {
+    border-color: var(--book-purple);
+    box-shadow: 0 0 0 4px #8000ff15;
+}
+
+.comment-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.comment-submit {
+    padding: 13px 22px;
+    background: var(--book-purple);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.comment-submit:hover {
+    background: var(--book-dark-purple);
+    transform: translateY(-2px);
+}
+
+.comment-list {
+    margin-top: 25px;
+}
+
+.comment-item {
+    padding: 17px;
+    margin-bottom: 13px;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    background: #fafafa;
+    animation: fadeIn .5s ease both;
+}
+
+.comment-item h4 {
+    color: var(--book-purple);
+    margin-bottom: 5px;
+}
+
+.comment-item p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment-date {
+    display: block;
+    margin-top: 7px;
+    color: #888888;
+    font-size: 12px;
+}
+
+.comment-message {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes coverReveal {
+    from {
+        opacity: 0;
+        transform: scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+@media (max-width: 650px) {
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+    .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .books-hero {
+        padding: 60px 5%;
+    }
+
+    .books-section,
+    .reader-section {
+        padding: 45px 5%;
+    }
+
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reader-card {
+        padding: 22px 17px;
+    }
+
+    .reader-cover {
+        height: 300px;
+    }
+
+    .book-story {
+        font-size: 16px;
+        line-height: 1.9;
+    }
+
+    .book-actions {
+        gap: 8px;
+    }
+
+    .action-btn {
+        flex: 1;
+    }
+}
+
+/* Respect reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+    .books-hero,
+    .books-hero *,
+    .book-card,
+    .reader-card,
+    .reader-cover,
+    .comment-item {
+        animation: none !important;
+        transition: none !important;
+    }
+}

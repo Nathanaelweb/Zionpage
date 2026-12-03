@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Songs of Zion Printing Press</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+    <script type="module" src="js/admin.js"></script>
+    <link rel="stylesheet" href="css/advert-admin.css">
+    <script type="module" src="js/advert-admin.js"></script>
+</head>
+
+<body>
+
+    <!-- ADMIN LOGIN -->
+    <section id="adminLogin" class="panel" style="max-width: 420px; margin: 80px auto; padding: 30px;">
+        <h1>Songs of Zion</h1>
+        <h2>Administrator Login</h2>
+        <p>Sign in to access your printing press dashboard.</p>
+
+        <form id="adminLoginForm">
+            <label for="adminEmail">Email Address</label>
+            <input
+                type="email"
+                id="adminEmail"
+                autocomplete="username"
+                placeholder="Enter your admin email"
+                required
+                style="display:block; width:100%; padding:12px; margin:8px 0 16px; box-sizing:border-box;"
+            >
+
+            <label for="adminPassword">Password</label>
+            <input
+                type="password"
+                id="adminPassword"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required
+                style="display:block; width:100%; padding:12px; margin:8px 0 16px; box-sizing:border-box;"
+            >
+
+            <button type="submit" class="refresh-btn" style="width:100%;">
+                Sign In
+            </button>
+
+            <p id="loginMessage" role="alert" aria-live="polite"></p>
+        </form>
+    </section>
+
+    <!-- DASHBOARD: HIDDEN UNTIL AUTHENTICATION CHECK -->
+    <div id="adminDashboard" hidden>
+
+        <aside class="sidebar">
+            <div class="brand">
+                SONGS OF ZION<br>
+                PRINTING PRESS
+            </div>
+
+            <nav>
+                <a href="admin.html" class="active">Dashboard</a>
+                <a href="products.html">View Products</a>
+                <a href="index.html#products">Website Homepage</a>
+                <a href="contact.html">Contact Page</a>
+                <a href="book.html">Books</a>
+                <a href="advert.html">Advertisement</a>
+            </nav>
+
+            <button type="button" id="adminLogout" class="refresh-btn">
+                Sign Out
+            </button>
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p>Welcome to your printing business overview.</p>
+                </div>
+
+                <div class="admin-label">
+                    <span class="gold">●</span> Administrator
+                </div>
+            </header>
+
+            <!-- STATISTICS -->
+            <section class="stats">
+
+                <article class="stat-card">
+                    <p>Website Visitors</p>
+                    <h2 id="totalVisitors">—</h2>
+                    <small id="visitorStatus">Connecting to analytics...</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Recorded Orders</p>
+                    <h2 id="totalOrders">0</h2>
+                    <small>Orders saved in this browser</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Available Products</p>
+                    <h2 id="totalProducts">0</h2>
+                    <small>Saved products</small>
+                </article>
+
+                <article class="stat-card">
+                    <p>Customer Records</p>
+                    <h2 id="totalCustomers">0</h2>
+                    <small>Saved customer records</small>
+                </article>
+
+            </section>
+
+            <!-- PRODUCT TABLE -->
+            <section class="panel">
+                <h2>Product Overview</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Description</th>
+                                <th>Availability</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productTable">
+                            <tr>
+                                <td colspan="3">Loading products...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            
+<!-- WEBSITE ANALYTICS -->
+<section class="panel analytics-panel">
+    <h2>Website Analytics</h2>
+
+    <p class="notice">
+        Live reporting from Google Analytics · Last 30 days
+    </p>
+
+    <div class="analytics-grid">
+
+        <div class="stat-card">
+            <p>Active Visitors</p>
+            <h2 id="totalVisitors">0</h2>
+            <small>Unique active users</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Sessions</p>
+            <h2 id="totalSessions">0</h2>
+            <small>Website visits</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Page Views</p>
+            <h2 id="totalPageViews">0</h2>
+            <small>Total pages viewed</small>
+        </div>
+
+    </div>
+
+    <p id="visitorStatus" class="notice">
+        Connecting to Google Analytics...
+    </p>
+
+    <button type="button" id="refreshAnalytics">
+        Refresh Analytics
+    </button>
+</section>
+
+
+
+<!-- BOOKS MANAGEMENT -->
+<section class="panel literature-panel" id="christianLiterature">
+
+    <h2>Books Management</h2>
+
+    <p class="notice">
+        Write, publish and manage all kinds of books, novels,
+        educational materials, inspirational stories and other literature.
+    </p>
+
+    <form id="literatureForm">
+
+        <label for="bookTitle">Book Title</label>
+        <input
+            type="text"
+            id="bookTitle"
+            placeholder="Enter book title"
+            required
+        >
+
+        <label for="bookAuthor">Author</label>
+        <input
+            type="text"
+            id="bookAuthor"
+            placeholder="Enter author's name"
+            required
+        >
+
+        <label for="bookCategory">Book Category</label>
+        <select id="bookCategory" required>
+            <option value="">Select book category</option>
+
+            <optgroup label="Fiction">
+                <option value="Christian Novel">Christian Novel</option>
+                <option value="Romance">Romance</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Thriller">Thriller</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Science Fiction">Science Fiction</option>
+                <option value="Historical Fiction">Historical Fiction</option>
+                <option value="Short Stories">Short Stories</option>
+                <option value="Drama">Drama</option>
+                <option value="Poetry">Poetry</option>
+            </optgroup>
+
+            <optgroup label="Religion and Spirituality">
+                <option value="Christian Living">Christian Living</option>
+                <option value="Faith and Spiritual Growth">Faith and Spiritual Growth</option>
+                <option value="Bible Study">Bible Study</option>
+                <option value="Devotional">Devotional</option>
+                <option value="Christian Inspiration">Christian Inspiration</option>
+                <option value="Theology">Theology</option>
+                <option value="Prayer">Prayer</option>
+                <option value="Sermons and Ministry">Sermons and Ministry</option>
+                
+            </optgroup>
+
+            <optgroup label="Education and Learning">
+                <option value="Academic Books">Academic Books</option>
+                <option value="Textbooks">Textbooks</option>
+                <option value="Children's Education">Children's Education</option>
+                <option value="Science">Science</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Technology">Technology</option>
+                <option value="Languages">Languages</option>
+                <option value="Research">Research</option>
+                <option value="Examination Preparation">Examination Preparation</option>
+            </optgroup>
+
+            <optgroup label="Business and Personal Development">
+                <option value="Business">Business</option>
+                <option value="Entrepreneurship">Entrepreneurship</option>
+                <option value="Finance">Finance</option>
+                <option value="Leadership">Leadership</option>
+                <option value="Personal Development">Personal Development</option>
+                <option value="Motivation">Motivation</option>
+                <option value="Self Help">Self Help</option>
+                <option value="Career Development">Career Development</option>
+            </optgroup>
+
+            <optgroup label="General Literature">
+                <option value="Biography">Biography</option>
+                <option value="Autobiography">Autobiography</option>
+                <option value="History">History</option>
+                <option value="Politics">Politics</option>
+                <option value="Health and Wellness">Health and Wellness</option>
+                <option value="Cooking">Cooking</option>
+                <option value="Travel">Travel</option>
+                <option value="Art and Design">Art and Design</option>
+                <option value="Children's Books">Children's Books</option>
+                <option value="Young Adult">Young Adult</option>
+                <option value="Comics and Graphic Novels">Comics and Graphic Novels</option>
+                <option value="Reference Books">Reference Books</option>
+                <option value="Other">Other</option>
+            </optgroup>
+        </select>
+
+        <label for="bookDescription">Book Description</label>
+        <textarea
+            id="bookDescription"
+            rows="4"
+            placeholder="Write a short description of the book..."
+            required
+        ></textarea>
+
+        
+
+        <label for="bookContent">Write Your Book or Novel</label>
+        <textarea
+            id="bookContent"
+            rows="18"
+            placeholder="Start writing your book here...
+
+Chapter One
+Chapter Two
+Chapter Three
+
+Continue writing the remaining chapters..."
+            required
+        ></textarea>
+
+        <button type="submit" id="publishBookBtn" class="refresh-btn">
+            Publish Book
+        </button>
+
+        <p id="literatureMessage" role="status"></p>
+
+    </form>
+
+    <hr>
+
+    <h2>Published Books</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Book Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+    
+            <tbody id="literatureTable">
+                <tr>
+                    <td colspan="4">Loading published books...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+
+<!-- ========================================================
+     ADVERTISEMENT ADMINISTRATION
+======================================================== -->
+
+<section class="panel advert-admin-panel" id="advertisementManagement">
+
+    <h2>Advertisement Management</h2>
+
+    <p class="notice">
+        Review business advertisements, confirm payments,
+        approve submissions and manage advertising periods.
+    </p>
+
+    <!-- ADVERTISEMENT STATISTICS -->
+
+    <div class="advert-admin-stats">
+
+        <article class="stat-card">
+            <p>Pending Advertisements</p>
+            <h2 id="pendingAdvertCount">0</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Awaiting Payment</p>
+            <h2 id="unpaidAdvertCount">0</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Active Advertisements</p>
+            <h2 id="activeAdvertCount">0</h2>
+        </article>
+
+        <article class="stat-card">
+            <p>Expired Advertisements</p>
+            <h2 id="expiredAdvertCount">0</h2>
+        </article>
+
+    </div>
+
+    <p id="advertAdminMessage" role="status" aria-live="polite"></p>
+
+    <!-- ADVERTISEMENT FILTERS -->
+
+    <div class="advert-admin-filters">
+
+        <button type="button" class="advert-filter active"
+            data-filter="all">All Advertisements</button>
+
+        <button type="button" class="advert-filter"
+            data-filter="pending">Pending</button>
+
+        <button type="button" class="advert-filter"
+            data-filter="unpaid">Awaiting Payment</button>
+
+        <button type="button" class="advert-filter"
+            data-filter="active">Active</button>
+
+        <button type="button" class="advert-filter"
+            data-filter="expired">Expired</button>
+
+        <button type="button" class="advert-filter"
+            data-filter="rejected">Rejected</button>
+
+    </div>
+
+    <!-- ADVERTISEMENT RECORDS -->
+
+    <div id="advertAdminList" class="advert-admin-list">
+
+        <p>Loading advertisements...</p>
+
+    </div>
+
+</section>
+
+            
+
+            <footer class="footer">
+                &copy; <span id="currentYear"></span>
+                Songs of Zion Printing Press. All rights reserved.
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
