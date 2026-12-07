@@ -167,7 +167,7 @@ button {
     padding: 35px 5px;
 }
 
-.brow p1 {
+.brow p {
     display: block;
     width: 100%;
     font-size: 38px;
@@ -181,7 +181,7 @@ button {
 
 /* Tablet */
 @media (max-width: 1024px) {
-    .brow p1 {
+    .brow p {
         font-size: 27px;
         letter-spacing: 2px;
     }
@@ -193,7 +193,7 @@ button {
         padding: 20px 3px;
     }
 
-    .brow p1 {
+    .brow p {
         font-size: clamp(11px, 3.5vw, 19px);
         letter-spacing: 0.5px;
     }
