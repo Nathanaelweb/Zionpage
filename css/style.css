@@ -170,7 +170,7 @@ button {
 .brow p {
     display: block;
     width: 100%;
-    font-size: 60px;
+    font-size: 50px;
     font-weight: 900;
     color: #0056D6;
     letter-spacing: 3px;
@@ -181,12 +181,7 @@ button {
 }
 
 /* Tablet */
-@media (max-width: 1024px) {
-    .brow p {
-        font-size: 27px;
-        letter-spacing: 2px;
-    }
-}
+
 
 /* Mobile */
 @media (max-width: 600px) {
@@ -194,10 +189,7 @@ button {
         padding: 20px 3px;
     }
 
-    .brow p {
-        font-size: clamp(11px, 3.5vw, 19px);
-        letter-spacing: 0.5px;
-    }
+    
 }
 .hero h1 {
     color: #080808;
