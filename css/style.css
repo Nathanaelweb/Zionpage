@@ -177,11 +177,7 @@ button {
     white-space: nowrap;
     line-height: 1.2;
     margin: 0;
-   
 }
-
-/* Tablet */
-
 
 /* Mobile */
 @media (max-width: 600px) {
@@ -189,7 +185,10 @@ button {
         padding: 20px 3px;
     }
 
-    
+    .brow p {
+        font-size: (11px, 3.5vw, 19px);
+        letter-spacing: 0.5px;
+    }
 }
 .hero h1 {
     color: #080808;
