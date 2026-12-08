@@ -162,21 +162,22 @@ button {
     display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
+    text-align: left;
     box-sizing: border-box;
-    padding: 35px 5px;
+    padding: 15px 5px;
 }
 
 .brow p {
     display: block;
     width: 100%;
-    font-size: 38px;
+    font-size: 60px;
     font-weight: 900;
     color: #0056D6;
     letter-spacing: 3px;
     white-space: nowrap;
     line-height: 1.2;
     margin: 0;
+   
 }
 
 /* Tablet */
