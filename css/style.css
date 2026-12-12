@@ -66,10 +66,19 @@ button {
 
 .logo {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: center;
     font-weight: 800;
     letter-spacing: 1px;
     color: #080808;
+    gap: 10px;
+}
+
+.header-logo {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .logo span {
@@ -365,7 +374,21 @@ button {
     }
 }
 
+.hero-image {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
 
+.hero-image video {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
 .trust-section {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
