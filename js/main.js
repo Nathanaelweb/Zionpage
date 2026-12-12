@@ -198,12 +198,32 @@ if (document.readyState === "loading") {
     loadFeaturedProducts();
 }
 document.addEventListener("DOMContentLoaded", function () {
+
     const video = document.getElementById("heroVideo");
 
-    video.muted = false;
-    video.currentTime = 0;
+    if (video) {
 
-    video.play().catch(function () {
-        console.log("Tap the page to enable video sound.");
-    });
+        // Start video from the beginning
+        video.pause();
+        video.currentTime = 0;
+        video.muted = false;
+
+        // Play video once
+        const playVideo = video.play();
+
+        if (playVideo !== undefined) {
+            playVideo.catch(function (error) {
+                console.warn("Video autoplay was blocked:", error);
+            });
+        }
+
+        // Handle video errors
+        video.addEventListener("error", function () {
+            console.error("Unable to load hero video:", video.error);
+        });
+
+        // Ensure video does not repeat
+        video.loop = false;
+    }
+
 });
