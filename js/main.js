@@ -197,3 +197,13 @@ if (document.readyState === "loading") {
 } else {
     loadFeaturedProducts();
 }
+document.addEventListener("DOMContentLoaded", function () {
+    const video = document.getElementById("heroVideo");
+
+    video.muted = false;
+    video.currentTime = 0;
+
+    video.play().catch(function () {
+        console.log("Tap the page to enable video sound.");
+    });
+});
